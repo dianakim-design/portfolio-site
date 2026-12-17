@@ -1,32 +1,158 @@
 @import "tailwindcss";
 @import "../docs/brand-tokens.css";
 
-/* Brand tokens into Tailwind. The default palette is cleared so only brand colors exist. */
+/*
+ * Type and layout tokens from docs/TYPE_SPEC.md (measured in Figma at 1440px).
+ * Sizes that change by width live here as variables: <768, 768 to 1279, 1280 and up.
+ */
+:root {
+  /* Colors the spec adds to the brand set */
+  --ink-bg: #0f0e0c; /* dark sections */
+  --rose-bright: #f0907b; /* coral on dark; never #E8614D on dark */
+  --white: #ffffff; /* hero headline line 1, hero meta values */
+
+  /* Responsive type */
+  --fs-hero: 40px;
+  --lh-hero: 44px;
+  --fs-headline: 30px;
+  --lh-headline: 34px;
+  --fs-metric: 40px;
+  --lh-metric: 44px;
+  --fs-lead-hero: 18px;
+  --lh-lead-hero: 28px;
+  --fs-lead: 17px;
+  --lh-lead: 27px;
+
+  /* Section padding */
+  --section-y: 72px;
+  --section-x: 20px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-hero: 56px;
+    --lh-hero: 60px;
+    --fs-headline: 36px;
+    --lh-headline: 40px;
+    --fs-metric: 48px;
+    --lh-metric: 52px;
+    --fs-lead-hero: 20px;
+    --lh-lead-hero: 30px;
+    --fs-lead: 18px;
+    --lh-lead: 28px;
+    --section-y: 96px;
+    --section-x: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --fs-hero: 72px;
+    --lh-hero: 76px;
+    --fs-headline: 44px;
+    --lh-headline: 47px;
+    --fs-metric: 56px;
+    --lh-metric: 60px;
+    --fs-lead-hero: 22px;
+    --lh-lead-hero: 34px;
+    --fs-lead: 20px;
+    --lh-lead: 32px;
+    --section-y: 120px;
+    --section-x: 160px;
+  }
+}
+
+/* Tokens into Tailwind. The default palette and type scale are cleared so only spec values exist. */
 @theme inline {
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-page: var(--bg);
+  --color-page: var(--bg); /* #FAF7F2: cream sections, primary text on dark */
   --color-surface: var(--surface);
   --color-card: var(--card);
   --color-line: var(--line);
   --color-dim: var(--dim);
+  --color-white: var(--white);
+  --color-ink-bg: var(--ink-bg);
 
-  --color-ink: var(--ink);
-  --color-ink-medium: var(--ink-medium);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-soft: var(--ink-soft);
+  --color-ink: var(--ink); /* #1A1815: headings on light */
+  --color-ink-medium: var(--ink-medium); /* #5A5249: eyebrow on light */
+  --color-ink-muted: var(--ink-muted); /* #776D62: body on light */
+  --color-ink-soft: var(--ink-soft); /* #B3A99D: hero lead, meta labels */
 
-  --color-rose: var(--rose);
+  --color-rose: var(--rose); /* coral on light */
+  --color-rose-bright: var(--rose-bright); /* coral on dark */
   --color-rose-deep: var(--rose-deep);
   --color-rose-soft: var(--rose-soft);
   --color-rose-mist: var(--rose-mist);
 
-  --color-p1: var(--p1);
-  --color-p2: var(--p2);
-  --color-p3: var(--p3);
+  /* Weights: DM Sans 400, 500, 600 only. No 700. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
+  /* Type roles: size with its line height */
+  --text-*: initial;
+  --text-hero: var(--fs-hero);
+  --text-hero--line-height: var(--lh-hero);
+  --text-headline: var(--fs-headline);
+  --text-headline--line-height: var(--lh-headline);
+  --text-metric: var(--fs-metric);
+  --text-metric--line-height: var(--lh-metric);
+  --text-lead-hero: var(--fs-lead-hero);
+  --text-lead-hero--line-height: var(--lh-lead-hero);
+  --text-lead: var(--fs-lead);
+  --text-lead--line-height: var(--lh-lead);
+  --text-body: 18px;
+  --text-body--line-height: 28px;
+  --text-title-lg: 24px; /* decisions */
+  --text-title-lg--line-height: 32px;
+  --text-title-md: 22px; /* evolution */
+  --text-title-md--line-height: normal;
+  --text-screen-title: 20px; /* under phones */
+  --text-screen-title--line-height: normal;
+  --text-title-sm: 19px; /* findings */
+  --text-title-sm--line-height: 26px;
+  --text-card: 17px;
+  --text-card--line-height: 26px;
+  --text-card-sm: 16px;
+  --text-card-sm--line-height: 24px;
+  --text-small: 15px; /* small body, captions, buttons */
+  --text-small--line-height: 22px;
+  --text-footnote: 14px;
+  --text-footnote--line-height: 20px;
+  --text-meta-value: 17px;
+  --text-meta-value--line-height: normal;
+  --text-label: 12px; /* eyebrow, meta label, footer note */
+  --text-label--line-height: normal;
+  --text-caption: 13px; /* field labels and tags in cards (LAYOUT_SPEC) */
+  --text-caption--line-height: normal;
+
+  --tracking-*: initial;
+  --tracking-hero: -0.04em;
+  --tracking-headline: -0.035em; /* section headline line 1 */
+  --tracking-headline-2: -0.03em; /* section headline line 2 */
+  --tracking-metric: -0.02em;
+  --tracking-eyebrow: 0.12em;
+  --tracking-label: 0.08em;
+  --tracking-normal: 0em;
+
+  /* Layout */
+  --spacing-section-y: var(--section-y);
+  --spacing-section-x: var(--section-x);
+  --spacing-gap: 40px; /* inside a section */
+  --spacing-gap-md: 48px; /* Insight */
+  --spacing-gap-lg: 56px; /* Hero, Outcome, Next */
+  --spacing-head: 16px; /* eyebrow to headline, headline to lead */
+  --spacing-meta: 72px; /* between hero meta items */
+  --container-content: 1120px;
+  --container-lead: 840px;
+
+  --radius-tag: 8px; /* dashed "missing" tags */
+  --radius-field: 12px; /* filled value boxes in cards */
+  --radius-panel: 20px; /* cards in LAYOUT_SPEC */
   --radius-chip: var(--r-chip);
   --radius-card: var(--r-card);
   --radius-pill: var(--r-pill);
@@ -44,18 +170,44 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* Jump links land below the sticky header. */
-  scroll-padding-top: 72px;
+  scroll-padding-top: 64px;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
+  /*
+   * Match Figma: optical size follows the font size (opsz = px, up to the font's max of 40),
+   * which is how Figma renders DM Sans. Measured against docs/reference: the 44px headline is
+   * 403px wide with auto (same as Figma) and 438px with a fixed opsz 14.
+   */
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0;
+}
+
+/* Form controls don't inherit font settings by default. */
+button,
+input,
+textarea,
+select {
+  font-optical-sizing: inherit;
+  letter-spacing: inherit;
 }
 
 /* One visible focus style for every interactive element. */
 :focus-visible {
   outline: 2px solid var(--rose);
   outline-offset: 3px;
+}
+
+/*
+ * Dashed tag outline with Figma's dash 4 / gap 3 (CSS "dashed" can't set the dash length).
+ * A 2px stroke on the box edge is half clipped, which leaves exactly 1px visible inside.
+ */
+.dash-tag {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8' fill='none' stroke='%23E8614D' stroke-width='2' stroke-dasharray='4 3'/%3E%3C/svg%3E");
 }
 
 /* Horizontal swipe rows: no scrollbar on touch, momentum scrolling. */

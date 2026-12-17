@@ -1,22 +1,22 @@
 import Link from "next/link";
+import { buttonClasses } from "@/components/button";
+import { EmailLink } from "@/components/email-link";
 import { SITE } from "@/lib/site";
 
-export const LIVE_APP_HREF = "/work/field-sales-crm#live-app";
-
-/** Small sticky header: name home, and a jump to the live app. */
+/** Sticky header: name home on the left, Email and LinkedIn on the right. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-page/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between px-5 md:px-10">
-        <Link href="/" className="rounded-chip text-[15px] font-bold tracking-[-0.01em] text-ink">
+    <header className="sticky top-0 z-40 border-b border-line bg-page/90 px-section-x backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-3">
+        <Link href="/" className="shrink-0 rounded-chip text-small font-semibold whitespace-nowrap text-ink">
           {SITE.name}
         </Link>
-        <Link
-          href={LIVE_APP_HREF}
-          className="inline-flex min-h-10 items-center rounded-pill bg-ink px-4 text-sm font-semibold text-page transition-colors duration-200 ease-brand hover:bg-ink-medium"
-        >
-          Try the app
-        </Link>
+        <nav aria-label="Contact" className="flex items-center gap-2">
+          <EmailLink className={buttonClasses("secondary", "light", "cursor-pointer", "sm")} />
+          <a href={SITE.linkedin} target="_blank" rel="noreferrer" className={buttonClasses("primary", "light", "", "sm")}>
+            LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </nav>
       </div>
     </header>
   );

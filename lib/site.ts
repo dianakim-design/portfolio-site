@@ -1,11 +1,9 @@
-// Site-wide facts. Edit CONTACT_EMAIL before going live.
+// Site-wide facts.
 
 export const SITE = {
   name: "Diana Kim",
   tagline: "Product designer who builds the tools she designs.",
-  github: "https://github.com/dianakim-design",
-  /** Placeholder: replace with your email address. */
-  email: "your.name@example.com",
+  linkedin: "https://www.linkedin.com/in/diana-kim-13698a321/",
 } as const;
 
 /** The public sandbox of the app. Set in Vercel (and .env.local for local work). */

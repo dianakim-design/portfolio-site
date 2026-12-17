@@ -5,7 +5,9 @@ import { SiteHeader } from "@/components/site-header";
 import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
+// The variable font with its optical size axis (opsz 9 to 40); globals.css lets it follow the font size
+// like Figma does. The weight axis comes with it; the theme only allows 400, 500 and 600.
+const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: "variable", axes: ["opsz"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

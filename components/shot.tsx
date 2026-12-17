@@ -29,7 +29,7 @@ export function Shot({
         role="img"
         aria-label={`${alt} (image missing: ${file})`}
         style={{ aspectRatio: `${width} / ${height}` }}
-        className={`flex w-full items-center justify-center rounded-card border border-dashed border-ink-soft bg-card p-4 text-center text-sm text-ink-muted ${className}`}
+        className={`flex w-full items-center justify-center rounded-card border border-dashed border-ink-soft bg-card p-4 text-center text-footnote text-ink-muted ${className}`}
       >
         {file}
       </div>

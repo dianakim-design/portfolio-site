@@ -40,7 +40,7 @@ export function PhoneFrame({ src, title }: { src: string; title: string }) {
     <div ref={box} className="w-full">
       <div className="mx-auto" style={{ width: FRAME_W * scale, height: FRAME_H * scale }}>
         <div
-          className="origin-top-left rounded-[56px] bg-ink shadow-lg"
+          className="origin-top-left rounded-[56px] bg-ink-bg shadow-lg"
           style={{ width: FRAME_W, height: FRAME_H, padding: BEZEL, transform: `scale(${scale})` }}
         >
           <iframe
