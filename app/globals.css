@@ -14,6 +14,8 @@
   /* Responsive type */
   --fs-hero: 40px;
   --lh-hero: 44px;
+  --fs-hero-top: 36px;
+  --lh-hero-top: 38px;
   --fs-headline: 30px;
   --lh-headline: 34px;
   --fs-metric: 40px;
@@ -32,10 +34,12 @@
   :root {
     --fs-hero: 56px;
     --lh-hero: 60px;
+    --fs-hero-top: 50px;
+    --lh-hero-top: 52px;
     --fs-headline: 36px;
     --lh-headline: 40px;
-    --fs-metric: 48px;
-    --lh-metric: 52px;
+    --fs-metric: 40px;
+    --lh-metric: 44px;
     --fs-lead-hero: 20px;
     --lh-lead-hero: 30px;
     --fs-lead: 18px;
@@ -49,10 +53,12 @@
   :root {
     --fs-hero: 72px;
     --lh-hero: 76px;
+    --fs-hero-top: 65px;
+    --lh-hero-top: 64px;
     --fs-headline: 44px;
     --lh-headline: 47px;
-    --fs-metric: 56px;
-    --lh-metric: 60px;
+    --fs-metric: 40px;
+    --lh-metric: 44px;
     --fs-lead-hero: 22px;
     --lh-lead-hero: 34px;
     --fs-lead: 20px;
@@ -83,7 +89,7 @@
 
   --color-rose: var(--rose); /* coral on light */
   --color-rose-bright: var(--rose-bright); /* coral on dark */
-  --color-rose-deep: var(--rose-deep);
+  --color-rose-deep: var(--rose-deep); /* small coral text on light, WCAG AA */
   --color-rose-soft: var(--rose-soft);
   --color-rose-mist: var(--rose-mist);
 
@@ -97,6 +103,8 @@
   --text-*: initial;
   --text-hero: var(--fs-hero);
   --text-hero--line-height: var(--lh-hero);
+  --text-hero-top: var(--fs-hero-top); /* lines above the coral one */
+  --text-hero-top--line-height: var(--lh-hero-top);
   --text-headline: var(--fs-headline);
   --text-headline--line-height: var(--lh-headline);
   --text-metric: var(--fs-metric);
@@ -115,8 +123,8 @@
   --text-screen-title--line-height: normal;
   --text-title-sm: 19px; /* findings */
   --text-title-sm--line-height: 26px;
-  --text-card: 17px;
-  --text-card--line-height: 26px;
+  --text-card-md: 17px;
+  --text-card-md--line-height: 26px;
   --text-card-sm: 16px;
   --text-card-sm--line-height: 24px;
   --text-small: 15px; /* small body, captions, buttons */
@@ -146,7 +154,6 @@
   --spacing-gap-md: 48px; /* Insight */
   --spacing-gap-lg: 56px; /* Hero, Outcome, Next */
   --spacing-head: 16px; /* eyebrow to headline, headline to lead */
-  --spacing-meta: 72px; /* between hero meta items */
   --container-content: 1120px;
   --container-lead: 840px;
 

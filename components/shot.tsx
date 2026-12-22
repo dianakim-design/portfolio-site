@@ -1,6 +1,15 @@
-import { existsSync } from "node:fs";
+import { closeSync, existsSync, openSync, readSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
+
+/** Real pixel size of a PNG, read from its header, so width and height always match the export. */
+function pngSize(path: string) {
+  const head = Buffer.alloc(24);
+  const fd = openSync(path, "r");
+  readSync(fd, head, 0, 24, 0);
+  closeSync(fd);
+  return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
+}
 
 /**
  * A screenshot or diagram from public/images. If the file hasn't been exported yet,
@@ -9,27 +18,23 @@ import Image from "next/image";
 export function Shot({
   file,
   alt,
-  width,
-  height,
   sizes,
   className = "",
   priority = false,
 }: {
   file: string;
   alt: string;
-  width: number;
-  height: number;
   sizes: string;
   className?: string;
   priority?: boolean;
 }) {
-  if (!existsSync(join(process.cwd(), "public/images", file))) {
+  const path = join(process.cwd(), "public/images", file);
+  if (!existsSync(path)) {
     return (
       <div
         role="img"
         aria-label={`${alt} (image missing: ${file})`}
-        style={{ aspectRatio: `${width} / ${height}` }}
-        className={`flex w-full items-center justify-center rounded-card border border-dashed border-ink-soft bg-card p-4 text-center text-footnote text-ink-muted ${className}`}
+        className={`flex min-h-40 w-full items-center justify-center rounded-card border border-dashed border-ink-soft bg-card p-4 text-center text-footnote text-ink-muted ${className}`}
       >
         {file}
       </div>
@@ -39,8 +44,7 @@ export function Shot({
     <Image
       src={`/images/${file}`}
       alt={alt}
-      width={width}
-      height={height}
+      {...pngSize(path)}
       sizes={sizes}
       priority={priority}
       className={`h-auto w-full ${className}`}

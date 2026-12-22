@@ -23,7 +23,7 @@ Letter spacing in % means em: -4% = -0.04em. "auto" line height = normal.
 | Hero headline line 2 | 72 / 76 | 500 | -0.04em | #F0907B |
 | Section headline line 1 | 44 / 47 | 600 | -0.035em | #1A1815 (light) / #FAF7F2 (dark) |
 | Section headline line 2 | 44 / 47 | 500 on light, 600 on dark | -0.03em | #E8614D (light) / #F0907B (dark) |
-| Metric number | 56 / 60 | 600 | -0.02em | #FAF7F2 |
+| Metric number | 40 / 44 | 600 | -0.02em | #FAF7F2 |
 | Hero lead | 22 / 34 | 400 | 0 | #B3A99D |
 | Section lead | 20 / 32 | 400 | 0 | #776D62 (light) / #FAF7F2 at 70% (dark) |
 | Body | 18 / 28 | 400 | 0 | #776D62 |
@@ -50,8 +50,8 @@ Letter spacing in % means em: -4% = -0.04em. "auto" line height = normal.
 ## Responsive
 | Width | Hero headline | Section headline | Metric | Lead | Section padding |
 |---|---|---|---|---|---|
-| ≥1280 | 72/76 | 44/47 | 56/60 | 22/34, 20/32 | 120 × 160 |
-| 768–1279 | 56/60 | 36/40 | 48/52 | 20/30, 18/28 | 96 × 48 |
+| ≥1280 | 72/76 | 44/47 | 40/44 | 22/34, 20/32 | 120 × 160 |
+| 768–1279 | 56/60 | 36/40 | 40/44 | 20/30, 18/28 | 96 × 48 |
 | <768 | 40/44 | 30/34 | 40/44 | 18/28, 17/27 | 72 × 20 |
 Keep the same weights, tracking and colors at every size. On mobile the hero meta row becomes a 2×2 grid.
 

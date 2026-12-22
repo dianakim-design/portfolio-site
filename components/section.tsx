@@ -65,9 +65,10 @@ function KeepHyphens({ text }: { text: string }) {
 }
 
 /**
- * Two clauses on two lines.
- * Hero: 72/76, line 1 SemiBold white, line 2 Medium #F0907B, -0.04em.
+ * One clause per line, the last one coral.
+ * Hero: 72/76, -0.04em; earlier lines SemiBold white at 64/64, the last Medium #F0907B.
  * Section: 44/47, line 1 SemiBold -0.035em; line 2 -0.03em, Medium coral on light, SemiBold bright coral on dark.
+ * A single line is SemiBold coral (04 Evolution).
  */
 export function Headline({
   lines,
@@ -76,44 +77,47 @@ export function Headline({
   variant = "section",
   tone = "cream",
 }: {
-  lines: readonly [string, string];
+  lines: readonly string[];
   id?: string;
   as?: "h1" | "h2";
   variant?: "hero" | "section";
   tone?: Tone;
 }) {
   const dark = tone === "dark";
-  if (variant === "hero") {
-    return (
-      <Tag id={id} className="text-hero tracking-hero text-balance">
-        <span className="block font-semibold text-white">
-          <KeepHyphens text={lines[0]} />
-        </span>{" "}
-        <span className="block font-medium text-rose-bright">
-          <KeepHyphens text={lines[1]} />
-        </span>
-      </Tag>
-    );
-  }
+  const last = lines.length - 1;
+  const look = (i: number) => {
+    if (variant === "hero") return i === last ? "font-medium text-rose-bright" : "text-hero-top font-semibold text-white";
+    if (i < last) return `font-semibold tracking-headline ${dark ? "text-page" : "text-ink"}`;
+    const weight = dark || last === 0 ? "font-semibold" : "font-medium";
+    return `${last === 0 ? "tracking-headline" : "tracking-headline-2"} ${weight} ${dark ? "text-rose-bright" : "text-rose"}`;
+  };
   return (
-    <Tag id={id} className="text-headline text-balance">
-      <span className={`block font-semibold tracking-headline ${dark ? "text-page" : "text-ink"}`}>
-        <KeepHyphens text={lines[0]} />
-      </span>{" "}
-      <span
-        className={`block tracking-headline-2 ${dark ? "font-semibold text-rose-bright" : "font-medium text-rose"}`}
-      >
-        <KeepHyphens text={lines[1]} />
-      </span>
+    <Tag id={id} className={`text-balance ${variant === "hero" ? "text-hero tracking-hero" : "text-headline"}`}>
+      {lines.map((line, i) => (
+        <span key={line} className={`block ${look(i)}`}>
+          <KeepHyphens text={line} />{" "}
+        </span>
+      ))}
     </Tag>
   );
 }
 
 /** Section lead 20/32 (hero lead 22/34), max width 840. */
-export function Lead({ children, tone = "cream", hero = false }: { children: ReactNode; tone?: Tone; hero?: boolean }) {
+export function Lead({
+  children,
+  tone = "cream",
+  hero = false,
+  width,
+}: {
+  children: ReactNode;
+  tone?: Tone;
+  hero?: boolean;
+  /** Max width in px where Figma wraps differently from 840. */
+  width?: number;
+}) {
   const color = hero ? "text-ink-soft" : tone === "dark" ? "text-page/70" : "text-ink-muted";
   // The hero lead wraps at 760 in Figma (docs/reference/01 Hero.png); section leads at 840.
-  return <p className={`${hero ? "max-w-[760px] text-lead-hero" : "max-w-lead text-lead"} ${color}`}>{children}</p>;
+  return <p style={{ maxWidth: width }} className={`${hero ? "max-w-[760px] text-lead-hero" : "max-w-lead text-lead"} ${color}`}>{children}</p>;
 }
 
 /** Header block: eyebrow, 16, headline, 16, lead. */
@@ -122,19 +126,21 @@ export function SectionHead({
   eyebrow,
   headline,
   lead,
+  leadWidth,
   tone = "cream",
 }: {
   id: string;
   eyebrow: string;
-  headline: readonly [string, string];
+  headline: readonly string[];
   lead?: string;
+  leadWidth?: number;
   tone?: Tone;
 }) {
   return (
     <header className="flex flex-col gap-head">
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <Headline id={id} lines={headline} tone={tone} />
-      {lead && <Lead tone={tone}>{lead}</Lead>}
+      {lead && <Lead tone={tone} width={leadWidth}>{lead}</Lead>}
     </header>
   );
 }

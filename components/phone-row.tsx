@@ -9,13 +9,9 @@ export type Screen = { file: string; title: string; text: string };
 export function PhoneRow({
   screens,
   version,
-  width = 773,
-  height = 1671,
 }: {
   screens: readonly Screen[];
   version: string;
-  width?: number;
-  height?: number;
 }) {
   return (
     <ul
@@ -28,13 +24,11 @@ export function PhoneRow({
             <Shot
               file={screen.file}
               alt={`${version} ${screen.title} screen`}
-              width={width}
-              height={height}
               sizes="(min-width: 1120px) 250px, (min-width: 768px) 22vw, 260px"
             />
           </div>
-          <h3 className="mt-5 text-screen-title font-semibold text-ink">{screen.title}</h3>
-          <p className="mt-1.5 text-small text-ink-muted">{screen.text}</p>
+          <h3 className="mt-4 text-screen-title font-semibold text-ink">{screen.title}</h3>
+          <p className="mt-3 text-small text-ink-muted">{screen.text}</p>
         </li>
       ))}
     </ul>
