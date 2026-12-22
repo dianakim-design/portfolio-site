@@ -66,7 +66,7 @@ function KeepHyphens({ text }: { text: string }) {
 
 /**
  * One clause per line, the last one coral.
- * Hero: 72/76, -0.04em; earlier lines SemiBold white at 64/64, the last Medium #F0907B.
+ * Hero: 64/68 on every line, -0.04em; earlier lines SemiBold white, the last Medium #F0907B.
  * Section: 44/47, line 1 SemiBold -0.035em; line 2 -0.03em, Medium coral on light, SemiBold bright coral on dark.
  * A single line is SemiBold coral (04 Evolution).
  */
@@ -86,7 +86,7 @@ export function Headline({
   const dark = tone === "dark";
   const last = lines.length - 1;
   const look = (i: number) => {
-    if (variant === "hero") return i === last ? "font-medium text-rose-bright" : "text-hero-top font-semibold text-white";
+    if (variant === "hero") return i === last ? "font-medium text-rose-bright" : "font-semibold text-white";
     if (i < last) return `font-semibold tracking-headline ${dark ? "text-page" : "text-ink"}`;
     const weight = dark || last === 0 ? "font-semibold" : "font-medium";
     return `${last === 0 ? "tracking-headline" : "tracking-headline-2"} ${weight} ${dark ? "text-rose-bright" : "text-rose"}`;

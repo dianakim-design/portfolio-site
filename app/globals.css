@@ -12,8 +12,8 @@
   --white: #ffffff; /* hero headline line 1, hero meta values */
 
   /* Responsive type */
-  --fs-hero: 40px;
-  --lh-hero: 44px;
+  --fs-hero: 38px;
+  --lh-hero: 42px;
   --fs-hero-top: 36px;
   --lh-hero-top: 38px;
   --fs-headline: 30px;
@@ -32,8 +32,8 @@
 
 @media (min-width: 768px) {
   :root {
-    --fs-hero: 56px;
-    --lh-hero: 60px;
+    --fs-hero: 50px;
+    --lh-hero: 54px;
     --fs-hero-top: 50px;
     --lh-hero-top: 52px;
     --fs-headline: 36px;
@@ -51,8 +51,8 @@
 
 @media (min-width: 1280px) {
   :root {
-    --fs-hero: 72px;
-    --lh-hero: 76px;
+    --fs-hero: 64px;
+    --lh-hero: 68px;
     --fs-hero-top: 65px;
     --lh-hero-top: 64px;
     --fs-headline: 44px;
