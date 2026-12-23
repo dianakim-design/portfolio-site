@@ -62,7 +62,7 @@ function Hero() {
           </header>
           <div className="flex flex-wrap gap-3">
             {DEMO_URL ? (
-              <a href={DEMO_URL} target="_blank" rel="noreferrer" className={buttonClasses("primary", "dark")}>
+              <a href={DEMO_URL} target="_blank" rel="noreferrer" className={buttonClasses("primary", "dark", "gap-1.5")}>
                 Open the live demo <Arrow />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
