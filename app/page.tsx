@@ -12,7 +12,6 @@ import {
   hero,
   insight,
   liveApp,
-  next,
   outcome,
   problem,
   v1,
@@ -47,7 +46,6 @@ export default function Home() {
       <V3 />
       <LiveApp />
       <DataSection />
-      <Next />
     </article>
   );
 }
@@ -475,59 +473,6 @@ function DataSection() {
           sizes="(min-width: 1280px) 1120px, (min-width: 768px) 92vw, 720px"
           className="min-w-[720px] rounded-panel md:min-w-0"
         />
-      </div>
-    </Section>
-  );
-}
-
-/* 12 Next [dark] (56 gap) */
-function Next() {
-  return (
-    <Section tone="dark" gap="lg" labelledBy="next-title">
-      <SectionHead id="next-title" tone="dark" eyebrow={next.eyebrow} headline={next.headline} />
-      <div className="flex max-w-[820px] flex-col gap-3">
-        <h3 className="text-title-md font-semibold text-page">{next.test.title}</h3>
-        <p className="text-card-md leading-[25px] font-semibold text-page/70">{next.test.body}</p>
-        <div className="rounded-card border border-page/10 bg-page/[0.04] px-6 py-2">
-          {/* A real table; on a phone each row stacks into its own block. */}
-          <table className="block w-full text-left text-small md:table md:table-fixed">
-            <colgroup>
-              <col className="md:w-[46%]" />
-              <col className="md:w-[28%]" />
-              <col />
-            </colgroup>
-            <thead className="sr-only md:not-sr-only md:table-header-group">
-              <tr className="border-b border-page/10">
-                {next.test.columns.map((c) => (
-                  <th key={c} scope="col" className="py-4 text-caption font-semibold text-page/55">
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="block divide-y divide-page/10 md:table-row-group">
-              {next.test.rows.map(([metric, compare, result]) => (
-                <tr key={metric} className="flex flex-col gap-1 py-4 md:table-row">
-                  <th scope="row" className="font-semibold text-page md:py-3.5">
-                    {metric}
-                  </th>
-                  <td className="font-semibold text-page/85 md:py-3.5">{compare}</td>
-                  <td className="font-semibold text-page/55 md:py-3.5">{result}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div className="flex flex-col gap-4">
-        <h3 className="text-title-md font-semibold text-page">{next.differently.title}</h3>
-        <ul className="grid gap-5 md:grid-cols-3">
-          {next.differently.items.map((item) => (
-            <li key={item} className="border-t border-page/15 pt-4 text-card-md leading-[25px] font-semibold text-page/70">
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
     </Section>
   );

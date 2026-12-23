@@ -105,17 +105,5 @@ Line under cards [ink, medium]: → Led to a paid small-batch pilot with hands-o
 Block "DEMO DATA" [coral outline pill + text]: The dashboard below shows how the same pattern would surface in the logged data. Fictional records from the live demo.
 [Image: dashboard.png, full content width, rounded 20, alt text: "Objection insights dashboard with demo data: 31 'not now' visits, 65% with no other reason, 5 stores said it twice or more, 4 of 5 later named AI concern, suggested play a small-batch pilot."]
 
-## 12 Next [dark section, the page ends here]
-Eyebrow: What’s next
-Headline: What I’ll test next. / And what I’d change.
-[The Before → With v3 table is removed; it repeated Findings and v3 Screens.]
-How I’ll test v3 [subhead 22px]: v3 hasn’t been tested yet. Next, 3–5 people with field sales experience log the same store visit in v2 and in v3, without help. These are the numbers I’ll report:
-Test table [Metric | Compare | Result]:
-- Time to log one visit | v2 vs. v3 | To be measured
-- Saved a visit without help | e.g. 4 of 5 people | To be measured
-- Time to find today’s to-dos | v2 list vs. v3 Today | To be measured
-What I’d do differently [subhead 22px, 3 columns with hairline on top]:
-- I was the only user for 3 months, so every field fit how I sell. I surveyed the other reps after v2; next time I’d ask before v1.
-- v1 asked for reaction, stage, and priority separately, and they clashed. I’d set the fields and their rules before the form.
-- My manager was convinced by 30+ stores split by reason, not by the screens. I’d put the data in front of him weeks earlier.
-Footer: All business names, people, and notes shown are fictional.
+## Footer [dark; the page ends after Date aggregation]
+All business names, people, and notes shown are fictional.

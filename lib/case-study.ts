@@ -285,27 +285,4 @@ export const data = {
   },
 };
 
-export const next = {
-  eyebrow: "What’s next",
-  headline: ["What I’ll test next.", "And what I’d change."] as Headline,
-  test: {
-    title: "How I’ll test v3",
-    body: "v3 hasn’t been tested yet. Next, 3–5 people with field sales experience log the same store visit in v2 and in v3, without help. These are the numbers I’ll report:",
-    columns: ["Metric", "Compare", "Result"],
-    rows: [
-      ["Time to log one visit", "v2 vs. v3", "To be measured"],
-      ["Saved a visit without help", "e.g. 4 of 5 people", "To be measured"],
-      ["Time to find today’s to-dos", "v2 list vs. v3 Today", "To be measured"],
-    ],
-  },
-  differently: {
-    title: "What I’d do differently",
-    items: [
-      "I was the only user for 3 months, so every field fit how I sell. I surveyed the other reps after v2; next time I’d ask before v1.",
-      "v1 asked for reaction, stage, and priority separately, and they clashed. I’d set the fields and their rules before the form.",
-      "My manager was convinced by 30+ stores split by reason, not by the screens. I’d put the data in front of him weeks earlier.",
-    ],
-  },
-};
-
 export const FICTIONAL_NOTE = "All business names, people, and notes shown are fictional.";
