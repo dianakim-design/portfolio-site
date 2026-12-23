@@ -6,7 +6,6 @@ All business names, people, and notes are fictional. Compare every section with 
 ## 01 Hero [dark section, two columns: text left, image right]
 Headline: A field CRM / internal tool / for walk-in sales. [lines 1–2 cream, line 3 coral]
 Lead: Turning in-store conversations into follow-ups reps act on, and into clean data the company can sync to its internal CRM.
-Outcome line [cream, slightly smaller]: Used it myself for 3 months across 20+ stores. My manager agreed to rebuild the company CRM around its categories.
 Meta: Role — Sole designer & builder (as Client Partner) · Users — Me, for 3 months · designed for a team · Tools — Figma · Airtable · Next.js · Vercel · Timeline — Jun – Sep 2026
 Link [coral-bright, underlined]: Try the live demo → field-sales-crm-demo.vercel.app (NEXT_PUBLIC_DEMO_URL)
 [Buttons stay: "Try the live app" (scrolls to LIVE APP) · "View code" (https://github.com/dianakim-design/field-sales-crm)]

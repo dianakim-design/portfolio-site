@@ -8,8 +8,6 @@ export type Headline = readonly string[];
 export const hero = {
   headline: ["A field CRM", "internal tool", "for walk-in sales."] as Headline,
   lead: "Turning in-store conversations into follow-ups reps act on, and into clean data the company can sync to its internal CRM.",
-  outcome:
-    "Used it myself for 3 months across 20+ stores. My manager agreed to rebuild the company CRM around its categories.",
   meta: [
     { label: "Role", value: "Sole designer & builder (as Client Partner)" },
     { label: "Users", value: "Me, for 3 months · designed for a team" },

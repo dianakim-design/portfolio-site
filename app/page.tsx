@@ -63,7 +63,6 @@ function Hero() {
           <header className="flex flex-col gap-5">
             <Headline id="hero-title" as="h1" variant="hero" tone="dark" lines={hero.headline} />
             <Lead hero>{hero.lead}</Lead>
-            <p className="max-w-[600px] text-lead text-page xl:leading-[34px]">{hero.outcome}</p>
           </header>
           <div className="flex flex-wrap gap-3">
             <a href={`#${LIVE_ID}`} className={buttonClasses("primary", "dark")}>
