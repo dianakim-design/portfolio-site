@@ -252,13 +252,6 @@ export const v3 = {
 export const liveApp = {
   eyebrow: "Try it",
   headline: ["This is the real app.", "Go ahead, log a visit."] as Headline,
-  lead: "The v3 you just saw, running live with fictional stores. Add a visit, tick off a follow-up, edit a business. Your changes stay on your device, and Reset brings everything back.",
-  tasks: [
-    "Log a visit to “Ridgeline Denim”. Notice it finds the existing store first.",
-    "Tick off the overdue follow-up at the top and watch the progress card change.",
-    "Add a new business from the Businesses tab.",
-  ],
-  smallPrint: "Built with Next.js and Airtable, deployed on Vercel. In this demo, data is stored only in your browser.",
 };
 
 export const data = {

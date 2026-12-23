@@ -90,12 +90,7 @@ Second row [3 items]:
 ## LIVE APP [keep, right after 10 v3 Screens]
 Eyebrow: Try it
 Headline: This is the real app. / Go ahead, log a visit.
-Lead: The v3 you just saw, running live with fictional stores. Add a visit, tick off a follow-up, edit a business. Your changes stay on your device, and Reset brings everything back.
-Suggested tasks:
-1. Log a visit to “Ridgeline Denim”. Notice it finds the existing store first.
-2. Tick off the overdue follow-up at the top and watch the progress card change.
-3. Add a new business from the Businesses tab.
-Small print: Built with Next.js and Airtable, deployed on Vercel. In this demo, data is stored only in your browser.
+[Title only next to the phone. Below desktop width the phone is hidden, so an "Open the live app" button stays.]
 
 ## 11 Date aggregation [light rose section; replaces the old "11 Data" section, which is removed]
 Eyebrow: What this data could answer

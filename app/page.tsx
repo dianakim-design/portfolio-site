@@ -95,9 +95,6 @@ function Hero() {
   );
 }
 
-/* Small uppercase card label (meta label style). */
-const LABEL = "text-label font-medium tracking-label uppercase";
-
 /* 02 Problem: text 616 | gap 64 | exported card 440 with its label above, centered to each other. */
 function Problem() {
   return (
@@ -416,65 +413,20 @@ function ScreenText({ title, text, decisions }: { title: string; text: string; d
 
 /* LIVE APP, right after v3 Screens */
 function LiveApp() {
-  const tasks = (
-    <ol className="flex flex-col gap-4">
-      {liveApp.tasks.map((task, i) => (
-        <li key={task} className="flex gap-4 rounded-card bg-surface p-5 ring-1 ring-line">
-          <span
-            aria-hidden
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-soft text-footnote font-semibold text-rose-deep"
-          >
-            {i + 1}
-          </span>
-          <span className="pt-1 text-card-sm text-ink">{task}</span>
-        </li>
-      ))}
-    </ol>
-  );
-
-  const openButton = DEMO_URL ? (
-    <a href={DEMO_URL} target="_blank" rel="noreferrer" className={buttonClasses("primary", "light", "w-full sm:w-auto")}>
-      Open the live app
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  ) : (
-    <button
-      type="button"
-      disabled
-      className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center rounded-pill bg-card px-6 text-small font-medium text-ink-muted sm:w-auto"
-    >
-      Demo link coming soon
-    </button>
-  );
-
   return (
     <Section id={LIVE_ID} tone="cream" labelledBy="live-title">
       <div className="grid gap-gap lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
         {/* Desktop: the app itself in a phone frame */}
-        {DEMO_URL && (
-          <div className="hidden lg:order-1 lg:block">
-            <PhoneFrame src={DEMO_URL} title="Field Sales CRM live demo" />
-          </div>
-        )}
-        <div className="flex flex-col gap-gap lg:order-2">
-          <SectionHead id="live-title" eyebrow={liveApp.eyebrow} headline={liveApp.headline} lead={liveApp.lead} />
-          {/* Mobile, or no demo link yet: one big button */}
-          <div className={DEMO_URL ? "lg:hidden" : ""}>{openButton}</div>
-          <div>
-            <h3 className={`${LABEL} mb-4 text-ink-medium`}>Suggested tasks</h3>
-            {tasks}
-            <p className="mt-6 text-small text-ink-muted">{liveApp.smallPrint}</p>
-            {DEMO_URL && (
-              <a
-                href={DEMO_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 hidden text-small font-medium text-rose-deep underline-offset-4 hover:underline lg:inline-block"
-              >
-                Open in a new tab<span className="sr-only"> (live app)</span>
-              </a>
-            )}
-          </div>
+        <div className="hidden lg:block">
+          <PhoneFrame src={DEMO_URL} title="Field Sales CRM live demo" />
+        </div>
+        <div className="flex flex-col gap-gap">
+          <SectionHead id="live-title" eyebrow={liveApp.eyebrow} headline={liveApp.headline} />
+          {/* No phone frame below lg, so a button opens the app instead */}
+          <a href={DEMO_URL} target="_blank" rel="noreferrer" className={buttonClasses("primary", "light", "w-full sm:w-fit lg:hidden")}>
+            Open the live app
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </Section>
