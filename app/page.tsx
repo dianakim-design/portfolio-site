@@ -316,8 +316,9 @@ function Outcome() {
       <SectionHead id="outcome-title" tone="dark" eyebrow={outcome.eyebrow} headline={outcome.headline} lead={outcome.lead} />
       <dl className="grid gap-10 md:grid-cols-2 md:gap-x-8 xl:grid-cols-4">
         {outcome.metrics.map((m) => (
-          <div key={m.value} className="border-t border-page/20 pt-7">
-            <dt className="flex items-center gap-2.5 text-label tracking-eyebrow text-ink-soft uppercase">
+          <div key={m.value} className="flex flex-col border-t border-page/20 pt-7">
+            {/* min-h fits a tag and mt-auto covers a tag that wraps, so the numbers in a row line up */}
+            <dt className="flex min-h-6 items-center gap-2.5 text-label tracking-eyebrow text-ink-soft uppercase">
               {m.label}
               {"tag" in m && m.tag && (
                 <span className="rounded-pill border border-rose-bright px-2.5 py-0.5 text-label tracking-normal text-rose-bright normal-case">
@@ -325,7 +326,7 @@ function Outcome() {
                 </span>
               )}
             </dt>
-            <dd>
+            <dd className="mt-auto">
               <span className="mt-3.5 block text-metric font-semibold tracking-metric text-page">{m.value}</span>
             </dd>
           </div>
@@ -406,7 +407,9 @@ function ScreenText({ title, text, decisions }: { title: string; text: string; d
           ))}
         </ul>
       )}
-      <p className="mt-3 text-small text-ink-muted">{text}</p>
+      <p className="mt-3 text-small text-ink-muted">
+        <WithArrows text={text} />
+      </p>
     </div>
   );
 }

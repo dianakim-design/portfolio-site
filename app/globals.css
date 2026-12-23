@@ -14,8 +14,6 @@
   /* Responsive type */
   --fs-hero: 38px;
   --lh-hero: 42px;
-  --fs-hero-top: 36px;
-  --lh-hero-top: 38px;
   --fs-headline: 30px;
   --lh-headline: 34px;
   --fs-metric: 40px;
@@ -34,8 +32,6 @@
   :root {
     --fs-hero: 50px;
     --lh-hero: 54px;
-    --fs-hero-top: 50px;
-    --lh-hero-top: 52px;
     --fs-headline: 36px;
     --lh-headline: 40px;
     --fs-metric: 40px;
@@ -53,8 +49,6 @@
   :root {
     --fs-hero: 64px;
     --lh-hero: 68px;
-    --fs-hero-top: 65px;
-    --lh-hero-top: 64px;
     --fs-headline: 44px;
     --lh-headline: 47px;
     --fs-metric: 40px;
@@ -103,8 +97,6 @@
   --text-*: initial;
   --text-hero: var(--fs-hero);
   --text-hero--line-height: var(--lh-hero);
-  --text-hero-top: var(--fs-hero-top); /* lines above the coral one */
-  --text-hero-top--line-height: var(--lh-hero-top);
   --text-headline: var(--fs-headline);
   --text-headline--line-height: var(--lh-headline);
   --text-metric: var(--fs-metric);

@@ -211,33 +211,6 @@ export const findings = {
   ],
 };
 
-export const decisions = {
-  eyebrow: "Key design decisions",
-  headline: ["Optimize for the next action.", "Not the record."] as Headline,
-  items: [
-    {
-      title: "Show actions, not stores",
-      text: "Rows read “Send demo samples” over “Ridgeline Denim · Sam,” grouped Overdue → Today → In 3 days → In 2 weeks → Later.",
-    },
-    {
-      title: "Essentials now, details later",
-      text: "3 required fields, down from 19 in v2. Reasons and objections are one tap; address and SKU volume move to Edit.",
-    },
-    {
-      title: "Suggest priority, don’t ask for it",
-      text: "Decision maker + interest sets P1–P4 (Yes + High = P1), with the reason shown under it. The rep can override.",
-    },
-    {
-      title: "Remember every visit",
-      text: "Every visit is a dated record, not an overwrite, so the next rep sees each past reaction and objection.",
-    },
-    {
-      title: "Prevent duplicates while typing",
-      text: "Typing “Ridge” shows Ridgeline Denim first, so a revisit adds a visit instead of a second store.",
-    },
-  ],
-};
-
 export const v3 = {
   eyebrow: "v3 · Redesign",
   headline: ["Optimize for the next action.", "Not the record."] as Headline,
@@ -322,19 +295,6 @@ export const data = {
 export const next = {
   eyebrow: "What’s next",
   headline: ["What I’ll test next.", "And what I’d change."] as Headline,
-  beforeAfter: [
-    {
-      before: "“Interested” was one label for every store.",
-      after: "Why they’re interested is picked from preset tags, so the same label splits by reason.",
-    },
-    {
-      before: "What we showed, their reaction, and objections were buried in a memo.",
-      after: "Objections and the next step are their own fields, ready to sort and count.",
-    },
-    { before: "The next step lived in my head.", after: "Today opens on what’s due, with overdue follow-ups first." },
-    { before: "Every store looked equally urgent.", after: "Priority is suggested from decision maker and interest level." },
-    { before: "A long form, hard to finish between stores.", after: "Three required fields: business, next step, due date." },
-  ],
   test: {
     title: "How I’ll test v3",
     body: "v3 hasn’t been tested yet. Next, 3–5 people with field sales experience log the same store visit in v2 and in v3, without help. These are the numbers I’ll report:",
