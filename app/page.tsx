@@ -7,7 +7,6 @@ import { Eyebrow, Headline, Lead, Section, SectionHead } from "@/components/sect
 import { Shot } from "@/components/shot";
 import {
   data,
-  decisions,
   evolution,
   findings,
   hero,
@@ -45,7 +44,6 @@ export default function Home() {
       <V2 />
       <Outcome />
       <Findings />
-      <Decisions />
       <V3 />
       <LiveApp />
       <DataSection />
@@ -65,12 +63,16 @@ function Hero() {
             <Lead hero>{hero.lead}</Lead>
           </header>
           <div className="flex flex-wrap gap-3">
-            <a href={`#${LIVE_ID}`} className={buttonClasses("primary", "dark")}>
-              Try the live app
-            </a>
-            <a href={hero.codeUrl} target="_blank" rel="noreferrer" className={buttonClasses("secondary", "dark")}>
-              View code<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            {DEMO_URL ? (
+              <a href={DEMO_URL} target="_blank" rel="noreferrer" className={buttonClasses("primary", "dark")}>
+                Open the live demo <Arrow />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <a href={`#${LIVE_ID}`} className={buttonClasses("primary", "dark")}>
+                Try the live app
+              </a>
+            )}
           </div>
           <dl className="flex flex-wrap gap-x-10 gap-y-5">
             {hero.meta.map((m) => (
@@ -80,17 +82,6 @@ function Hero() {
               </div>
             ))}
           </dl>
-          {DEMO_URL && (
-            <a
-              href={DEMO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="w-fit text-card-sm text-rose-bright underline underline-offset-4 hover:text-page"
-            >
-              Try the live demo <Arrow /> {new URL(DEMO_URL).host}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
         </div>
         <Shot
           file={hero.image.file}
@@ -244,7 +235,7 @@ function Insight() {
    with a rule running to the column edge, then title and body. */
 function Evolution() {
   return (
-    <Section tone="cream" labelledBy="evolution-title">
+    <Section tone="cream" labelledBy="evolution-title" className="md:py-20!">
       <SectionHead id="evolution-title" eyebrow={evolution.eyebrow} headline={evolution.headline} />
       <ol className="grid gap-10 md:grid-cols-3 md:gap-0">
         {evolution.versions.map((v, i) => (
@@ -273,7 +264,7 @@ function V1() {
   return (
     <Section tone="mist" labelledBy="v1-title">
       <SectionHead id="v1-title" eyebrow={v1.eyebrow} headline={v1.headline} lead={v1.lead} leadWidth={800} />
-      <div className="grid gap-gap md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:items-center lg:gap-16">
+      <div className="grid gap-gap md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:items-start lg:gap-16">
         <figure className="mx-auto w-full max-w-[340px]">
           <Shot file={v1.screen.file} alt={v1.screen.alt} sizes="340px" />
           <figcaption>
@@ -336,7 +327,6 @@ function Outcome() {
             </dt>
             <dd>
               <span className="mt-3.5 block text-metric font-semibold tracking-metric text-page">{m.value}</span>
-              <span className="mt-3.5 block text-card-sm leading-[25px] text-page/70">{m.text}</span>
             </dd>
           </div>
         ))}
@@ -351,7 +341,7 @@ function Findings() {
     <Section tone="mist" labelledBy="findings-title">
       <SectionHead id="findings-title" eyebrow={findings.eyebrow} headline={findings.headline} />
       {/* Soft cards, each as tall as its content; the fix sits in a tan box (docs/reference/08 Findings.png) */}
-      <ol className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="grid items-stretch gap-6 md:grid-cols-2">
         {findings.items.map((item, i) => (
           <li key={item.title} className="flex flex-col rounded-panel bg-page px-[22px] py-6">
             <span aria-hidden className="text-caption text-rose-deep">
@@ -371,41 +361,17 @@ function Findings() {
   );
 }
 
-/* 09 Decisions */
-function Decisions() {
-  return (
-    <Section tone="cream" labelledBy="decisions-title">
-      <SectionHead id="decisions-title" eyebrow={decisions.eyebrow} headline={decisions.headline} />
-      {/* Number 88 | title 420 | text; a rule above each row, none below the last (docs/reference/09) */}
-      <ol>
-        {decisions.items.map((d, i) => (
-          <li key={d.title} className="grid gap-3 border-t border-line py-7 md:grid-cols-[88px_minmax(0,420px)_minmax(0,1fr)] md:gap-0">
-            <span aria-hidden className="text-card-sm text-ink">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className="text-title-lg font-semibold text-ink md:pr-8">{d.title}</h3>
-            <p className="text-card-md text-ink-muted">
-              <WithArrows text={d.text} />
-            </p>
-          </li>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
-/* 10 v3 Screens (docs/reference/10 v3 Screens.png): two large phones with text beside them, then three smaller. */
 function V3() {
   return (
     <Section tone="mist" labelledBy="v3-title">
-      <SectionHead id="v3-title" eyebrow={v3.eyebrow} headline={v3.headline} />
+      <SectionHead id="v3-title" eyebrow={v3.eyebrow} headline={v3.headline} lead={v3.lead} />
       <ul aria-label="v3 main screens" className="grid gap-gap md:grid-cols-2">
         {v3.featured.map((screen) => (
           <li
             key={screen.file}
-            className="mx-auto grid w-full max-w-[320px] gap-5 lg:max-w-none lg:grid-cols-[minmax(0,350px)_minmax(160px,1fr)] lg:items-center lg:gap-6"
+            className="mx-auto flex w-full max-w-[350px] flex-col gap-5 md:mx-0 md:max-w-none"
           >
-            <Shot file={screen.file} alt={`v3 ${screen.title} screen`} sizes="350px" />
+            <Shot file={screen.file} alt={`v3 ${screen.title} screen`} sizes="350px" className="max-w-[350px]" />
             <ScreenText {...screen} />
           </li>
         ))}
@@ -427,10 +393,19 @@ function V3() {
   );
 }
 
-function ScreenText({ title, text }: { title: string; text: string }) {
+function ScreenText({ title, text, decisions }: { title: string; text: string; decisions?: readonly string[] }) {
   return (
     <div>
       <h3 className="text-screen-title font-semibold text-ink">{title}</h3>
+      {decisions && decisions.length > 0 && (
+        <ul aria-label="Design decisions" className="mt-3 flex flex-wrap gap-2">
+          {decisions.map((d) => (
+            <li key={d} className="rounded-pill border border-rose-deep/40 px-2.5 py-1 text-label font-medium text-rose-deep">
+              {d}
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="mt-3 text-small text-ink-muted">{text}</p>
     </div>
   );
@@ -555,29 +530,6 @@ function Next() {
   return (
     <Section tone="dark" gap="lg" labelledBy="next-title">
       <SectionHead id="next-title" tone="dark" eyebrow={next.eyebrow} headline={next.headline} />
-      {/* Comparison card: soft fill, rules inset from the edges (docs/reference/12 Next.png) */}
-      <div className="rounded-panel border border-page/10 bg-page/[0.06] px-6 py-1 md:px-8">
-        <div className="hidden grid-cols-[minmax(0,440px)_80px_minmax(0,1fr)] border-b border-page/10 py-5 text-caption md:grid">
-          <span className="text-page/70">Before</span>
-          <span />
-          <span className="text-rose-bright">With v3</span>
-        </div>
-        <ul className="divide-y divide-page/10">
-          {next.beforeAfter.map((row) => (
-            <li key={row.before} className="grid gap-2 py-[22px] md:grid-cols-[minmax(0,440px)_80px_minmax(0,1fr)] md:gap-0">
-              <p className="text-card-sm text-page/55">
-                <span className="sr-only">Before: </span>
-                {row.before}
-              </p>
-              <Arrow className="self-center text-title-md text-rose-bright md:justify-self-center" />
-              <p className="text-card-md leading-[25px] font-semibold text-page">
-                <span className="sr-only">With v3: </span>
-                {row.after}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
       <div className="flex max-w-[820px] flex-col gap-3">
         <h3 className="text-title-md font-semibold text-page">{next.test.title}</h3>
         <p className="text-card-md leading-[25px] font-semibold text-page/70">{next.test.body}</p>

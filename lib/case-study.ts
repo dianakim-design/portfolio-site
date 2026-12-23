@@ -164,32 +164,29 @@ export const v2 = {
 export const outcome = {
   eyebrow: "Outcome",
   headline: ["Three months in the field.", "Enough to rethink the company CRM."] as Headline,
-  lead: "The existing CRM gave every interested store the same label. The reasons behind that interest were the missing data, and they became the case for change.",
+  lead: "30+ stores in three months, each logged with how they reacted and why they hesitated. Sorted by reason, one “interested” label split into stores that needed different next steps.",
   metrics: [
-    { label: "Field use", value: "3 months", text: "Used by me alone, between store visits." },
+    { label: "Field use", value: "3 months" },
     {
       label: "Stores logged",
-      value: "20+",
-      text: "Each with the visit’s reaction, pain point, objections, and next step.",
+      value: "30+"
     },
     {
       label: "Decision",
-      tag: "Agreed",
-      value: "CRM rebuild",
-      text: "My manager agreed the existing CRM couldn’t tell one “interested” from another, and said he’d rebuild it around my categories. I left before it was built.",
+      tag: "Agreed · not built yet",
+      value: "CRM rebuild"
     },
     {
       label: "Decision",
-      tag: "Approved",
-      value: "Paid pilot",
-      text: "The “not now” pattern led to a small-batch pilot with hands-on support and human image review, approved internally.",
+      tag: "Approved internally",
+      value: "Paid pilot"
     },
   ],
 };
 
 export const findings = {
   eyebrow: "What using v2 taught me",
-  headline: ["Six problems", "that only showed up in real use."] as Headline,
+  headline: ["Four problems", "that only showed up in real use."] as Headline,
   items: [
     {
       title: "The list didn’t say what to do next",
@@ -197,25 +194,14 @@ export const findings = {
       fix: "Lead each card with the next action and its due date.",
     },
     {
-      title: "Priority was shown twice",
-      problem: "A color dot and a “P1” label carried the same information.",
-      fix: "Keep one tag and use the space for the next action.",
+      title: "The form was too long to finish",
+      problem: "19 fields in 7 sections, all on one screen, filled in between stores or in front of the client.",
+      fix: "Ask only for the business, next step, and due date; move the rest to Edit.",
     },
     {
       title: "Last contact was free text",
       problem: "“Follow-up meeting after walk-in, Jun 10” can’t be sorted or trigger a reminder.",
       fix: "Split it into a date picker and a contact-type choice.",
-    },
-    {
-      title: "Multi-select looked like single-select",
-      problem:
-        "Category and next step allowed several picks, but the tags looked single-choice, and the detail screen showed raw text: “Womenswear,Denim,Activewear”.",
-      fix: "Selected tags show a checkmark, and the detail screen shows them as tags too.",
-    },
-    {
-      title: "Delete was as loud as Edit",
-      problem: "Two equal buttons, and Delete permanently removes the Airtable record.",
-      fix: "Move Delete into an overflow menu; prefer Archive.",
     },
     {
       title: "Each visit overwrote the last",
@@ -254,24 +240,28 @@ export const decisions = {
 
 export const v3 = {
   eyebrow: "v3 · Redesign",
-  headline: ["Five screens, one flow.", "See the day, log the visit, act."] as Headline,
+  headline: ["Optimize for the next action.", "Not the record."] as Headline,
+  lead: "An action-first redesign that helps reps capture visits, prioritize leads, and follow through.",
   featured: [
     {
       file: "v3-today.png",
       title: "Today",
-      text: "Follow-ups in five due-date groups. Tap the ring to finish one; its color is the priority.",
+      decisions: ["Show actions, not stores"],
+      text: "Rows read “Send demo samples” over “Ridgeline Denim · Sam,” grouped Overdue → Today → In 3 days → In 2 weeks → Later. The ring color is the priority; tap it to finish.",
     },
     {
       file: "v3-log-visit.png",
       title: "Log visit",
-      text: "Only brand, next step, and due date are required; visit details fold away until needed. Typing “Ridge” finds Ridgeline Denim before a duplicate is made.",
+      decisions: ["Essentials now, details later", "Prevent duplicates while typing", "Suggest priority, don’t ask for it"],
+      text: "3 required fields, down from 19 in v2. Typing “Ridge” shows Ridgeline Denim first, so a revisit adds a visit, not a second store. Visit details suggest P1–P4 from decision maker + interest (Yes + High = P1); the rep can override.",
     },
   ],
   more: [
     {
       file: "v3-detail.png",
       title: "Business detail",
-      text: "Call, email, map, or Instagram in one tap. The overdue action sits on top, with Mark done.",
+      decisions: ["Remember every visit"],
+      text: "Every visit is a dated record, not an overwrite, so the next rep sees each past reaction and objection.",
     },
     {
       file: "v3-edit.png",
@@ -331,7 +321,7 @@ export const data = {
 
 export const next = {
   eyebrow: "What’s next",
-  headline: ["Same visit.", "Now it tells you what’s next."] as Headline,
+  headline: ["What I’ll test next.", "And what I’d change."] as Headline,
   beforeAfter: [
     {
       before: "“Interested” was one label for every store.",
@@ -360,7 +350,7 @@ export const next = {
     items: [
       "I was the only user for 3 months, so every field fit how I sell. I surveyed the other reps after v2; next time I’d ask before v1.",
       "v1 asked for reaction, stage, and priority separately, and they clashed. I’d set the fields and their rules before the form.",
-      "My manager was convinced by 20+ stores split by reason, not by the screens. I’d put the data in front of him weeks earlier.",
+      "My manager was convinced by 30+ stores split by reason, not by the screens. I’d put the data in front of him weeks earlier.",
     ],
   },
 };

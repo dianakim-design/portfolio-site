@@ -87,7 +87,8 @@ export function Headline({
   const last = lines.length - 1;
   const look = (i: number) => {
     if (variant === "hero") return i === last ? "font-medium text-rose-bright" : "font-semibold text-white";
-    if (i < last) return `font-semibold tracking-headline ${dark ? "text-page" : "text-ink"}`;
+    // A one-line headline is ink (cream on dark), like the first line of a two-line one.
+    if (i < last || last === 0) return `font-semibold tracking-headline ${dark ? "text-page" : "text-ink"}`;
     const weight = dark || last === 0 ? "font-semibold" : "font-medium";
     return `${last === 0 ? "tracking-headline" : "tracking-headline-2"} ${weight} ${dark ? "text-rose-bright" : "text-rose"}`;
   };

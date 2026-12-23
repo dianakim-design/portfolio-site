@@ -17,7 +17,7 @@ export function buttonClasses(
   const look =
     kind === "primary"
       ? on === "dark"
-        ? "border-[1.5px] border-rose bg-page text-ink-bg hover:bg-white"
+        ? "border-[1.5px] border-rose bg-page text-ink-bg hover:bg-black hover:text-page"
         : "border-[1.5px] border-rose bg-ink-bg text-page hover:bg-ink"
       : on === "dark"
         ? "border border-page/20 text-page hover:border-page/50"

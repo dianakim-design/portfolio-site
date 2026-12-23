@@ -7,8 +7,8 @@ All business names, people, and notes are fictional. Compare every section with 
 Headline: A field CRM / internal tool / for walk-in sales. [lines 1–2 cream, line 3 coral]
 Lead: Turning in-store conversations into follow-ups reps act on, and into clean data the company can sync to its internal CRM.
 Meta: Role — Sole designer & builder (as Client Partner) · Users — Me, for 3 months · designed for a team · Tools — Figma · Airtable · Next.js · Vercel · Timeline — Jun – Sep 2026
-Link [coral-bright, underlined]: Try the live demo → field-sales-crm-demo.vercel.app (NEXT_PUBLIC_DEMO_URL)
-[Buttons stay: "Try the live app" (scrolls to LIVE APP) · "View code" (https://github.com/dianakim-design/field-sales-crm)]
+[The demo link is now the primary button "Open the live demo →" (NEXT_PUBLIC_DEMO_URL, new tab)]
+[One button only: "Open the live demo →" (no View code)]
 [Image right: hero-screens.png (Today + Log visit phones)]
 
 ## 02 Problem
@@ -28,7 +28,7 @@ Lead: In the old CRM, every promising store looked the same: interested. But eac
 Formula strip: Reason (Why they want it) → Next action (What the rep does) + Meeting focus (What to show and say)
 Note: One new field in the visit log, the reason, now shapes the other two. Over time it also shows which reasons turn into customers. Store examples are fictional.
 
-## 04 Evolution
+## 04 Evolution [shorter section: 80px top/bottom padding on desktop]
 Eyebrow: How it evolved
 Headline: Three versions. [one line only, no coral second line]
 - v1 · Local visit log — One long form that held every detail of a visit, saved only on the rep’s own device. A richer memo, not yet a system.
@@ -60,43 +60,32 @@ Caption: v2, rebuilt here with fictional stores. The live app runs on Netlify an
 ## 07 Outcome [dark section]
 Eyebrow: Outcome
 Headline: Three months in the field. / Enough to rethink the company CRM.
-Lead: The existing CRM gave every interested store the same label. The reasons behind that interest were the missing data, and they became the case for change.
-Metrics [4 columns now, hairline on top, no boxes; big numbers 40/44]:
-- FIELD USE — 3 months — Used by me alone, between store visits.
-- STORES LOGGED — 20+ — Each with the visit’s reaction, pain point, objections, and next step.
-- DECISION [tag: Agreed] — CRM rebuild — My manager agreed the existing CRM couldn’t tell one “interested” from another, and said he’d rebuild it around my categories. I left before it was built.
-- DECISION [tag: Approved] — Paid pilot — The “not now” pattern led to a small-batch pilot with hands-on support and human image review, approved internally.
+Lead: 30+ stores in three months, each logged with how they reacted and why they hesitated. Sorted by reason, one “interested” label split into stores that needed different next steps.
+Metrics [4 columns, hairline on top, no boxes, no descriptions; big numbers 40/44]:
+- FIELD USE — 3 months
+- STORES LOGGED — 30+
+- DECISION [tag: Agreed · not built yet] — CRM rebuild
+- DECISION [tag: Approved internally] — Paid pilot
 
-## 08 Findings
+## 08 Findings [4 cards, 2x2 grid, equal height]
 Eyebrow: What using v2 taught me
-Headline: Six problems / that only showed up in real use.
+Headline: Four problems / that only showed up in real use.
 1. The list didn’t say what to do next — Most stores showed the same “Contacted” badge, so the list couldn’t guide the day. → Lead each card with the next action and its due date.
-2. Priority was shown twice — A color dot and a “P1” label carried the same information. → Keep one tag and use the space for the next action.
+2. The form was too long to finish — 19 fields in 7 sections, all on one screen, filled in between stores or in front of the client. → Ask only for the business, next step, and due date; move the rest to Edit.
 3. Last contact was free text — “Follow-up meeting after walk-in, Jun 10” can’t be sorted or trigger a reminder. → Split it into a date picker and a contact-type choice.
-4. Multi-select looked like single-select — Category and next step allowed several picks, but the tags looked single-choice, and the detail screen showed raw text: “Womenswear,Denim,Activewear”. → Selected tags show a checkmark, and the detail screen shows them as tags too.
-5. Delete was as loud as Edit — Two equal buttons, and Delete permanently removes the Airtable record. → Move Delete into an overflow menu; prefer Archive.
-6. Each visit overwrote the last — One “last contact” field meant the history of a store was lost. → One record per visit, shown as a timeline.
+4. Each visit overwrote the last — One “last contact” field meant the history of a store was lost. → One record per visit, shown as a timeline.
 
-## 09 Decisions
-Eyebrow: Key design decisions
-Headline: Optimize for the next action. / Not the record.
-1. Show actions, not stores — Rows read “Send demo samples” over “Ridgeline Denim · Sam,” grouped Overdue → Today → In 3 days → In 2 weeks → Later.
-2. Essentials now, details later — 3 required fields, down from 19 in v2. Reasons and objections are one tap; address and SKU volume move to Edit.
-3. Suggest priority, don’t ask for it — Decision maker + interest sets P1–P4 (Yes + High = P1), with the reason shown under it. The rep can override.
-4. Remember every visit — Every visit is a dated record, not an overwrite, so the next rep sees each past reaction and objection.
-5. Prevent duplicates while typing — Typing “Ridge” shows Ridgeline Denim first, so a revisit adds a visit instead of a second store.
-
-## 10 v3 Screens [new layout: 2 featured + 3 smaller]
+## 10 v3 Screens [the old "09 Decisions" section is removed; its points now sit next to the screens as small decision tags]
 Eyebrow: v3 · Redesign
-Headline: Five screens, one flow. / See the day, log the visit, act.
-Featured row [2 items; each = large phone (~350px wide on desktop) with title + caption to its right]:
-- Today (v3-today.png) — Follow-ups in five due-date groups. Tap the ring to finish one; its color is the priority.
-- Log visit (v3-log-visit.png) — Only brand, next step, and due date are required; visit details fold away until needed. Typing “Ridge” finds Ridgeline Denim before a duplicate is made.
-Second row [3 items, phones ~240px, caption below]:
-- Business detail (v3-detail.png) — Call, email, map, or Instagram in one tap. The overdue action sits on top, with Mark done.
+Headline: Optimize for the next action. / Not the record.
+Lead: An action-first redesign that helps reps capture visits, prioritize leads, and follow through.
+Featured row [2 items; large phone + title, decision tags (deep coral outline pills), caption]:
+- Today (v3-today.png) — tags: Show actions, not stores — Rows read “Send demo samples” over “Ridgeline Denim · Sam,” grouped Overdue → Today → In 3 days → In 2 weeks → Later. The ring color is the priority; tap it to finish.
+- Log visit (v3-log-visit.png) — tags: Essentials now, details later · Prevent duplicates while typing · Suggest priority, don’t ask for it — 3 required fields, down from 19 in v2. Typing “Ridge” shows Ridgeline Denim first, so a revisit adds a visit, not a second store. Visit details suggest P1–P4 from decision maker + interest (Yes + High = P1); the rep can override.
+Second row [3 items]:
+- Business detail (v3-detail.png) — tag: Remember every visit — Every visit is a dated record, not an overwrite, so the next rep sees each past reaction and objection.
 - Edit business (v3-edit.png) — Product (multi) and business type (one) are split, and checkboxes show which is which.
 - New business (v3-new-business.png) — For leads met before a visit. Name only, then straight into the first follow-up.
-[Mobile: everything stacks; featured phones max 320px, centered, caption below.]
 
 ## LIVE APP [keep, right after 10 v3 Screens]
 Eyebrow: Try it
@@ -123,13 +112,8 @@ Block "DEMO DATA" [coral outline pill + text]: The dashboard below shows how the
 
 ## 12 Next [dark section, the page ends here]
 Eyebrow: What’s next
-Headline: Same visit. / Now it tells you what’s next.
-Before → With v3:
-- “Interested” was one label for every store. → Why they’re interested is picked from preset tags, so the same label splits by reason.
-- What we showed, their reaction, and objections were buried in a memo. → Objections and the next step are their own fields, ready to sort and count.
-- The next step lived in my head. → Today opens on what’s due, with overdue follow-ups first.
-- Every store looked equally urgent. → Priority is suggested from decision maker and interest level.
-- A long form, hard to finish between stores. → Three required fields: business, next step, due date.
+Headline: What I’ll test next. / And what I’d change.
+[The Before → With v3 table is removed; it repeated Findings and v3 Screens.]
 How I’ll test v3 [subhead 22px]: v3 hasn’t been tested yet. Next, 3–5 people with field sales experience log the same store visit in v2 and in v3, without help. These are the numbers I’ll report:
 Test table [Metric | Compare | Result]:
 - Time to log one visit | v2 vs. v3 | To be measured
@@ -138,5 +122,5 @@ Test table [Metric | Compare | Result]:
 What I’d do differently [subhead 22px, 3 columns with hairline on top]:
 - I was the only user for 3 months, so every field fit how I sell. I surveyed the other reps after v2; next time I’d ask before v1.
 - v1 asked for reaction, stage, and priority separately, and they clashed. I’d set the fields and their rules before the form.
-- My manager was convinced by 20+ stores split by reason, not by the screens. I’d put the data in front of him weeks earlier.
+- My manager was convinced by 30+ stores split by reason, not by the screens. I’d put the data in front of him weeks earlier.
 Footer: All business names, people, and notes shown are fictional.
