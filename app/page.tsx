@@ -259,15 +259,16 @@ function V1() {
   return (
     <Section tone="mist" labelledBy="v1-title">
       <SectionHead id="v1-title" eyebrow={v1.eyebrow} headline={v1.headline} lead={v1.lead} leadWidth={800} />
-      <div className="grid gap-gap md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:items-start lg:gap-16">
-        <figure className="mx-auto w-full max-w-[340px]">
+      {/* From md the caption gets its own row, so the card centers on the phone alone. */}
+      <div className="grid gap-gap md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:items-center md:gap-y-0 lg:gap-x-16">
+        <figure className="mx-auto w-full max-w-[340px] md:contents">
           <Shot file={v1.screen.file} alt={v1.screen.alt} sizes="340px" />
-          <figcaption>
+          <figcaption className="md:col-start-1 md:row-start-2">
             <h3 className="mt-4 text-screen-title font-semibold text-ink">{v1.screen.title}</h3>
             <p className="mt-3 text-small text-ink-muted">{v1.screen.text}</p>
           </figcaption>
         </figure>
-        <div className="rounded-panel bg-page p-6 lg:p-8">
+        <div className="rounded-panel bg-page p-6 md:col-start-2 md:row-start-1 lg:p-8">
           <h3 className="text-title-md font-semibold text-rose-deep">{v1.lesson.title}</h3>
           <p className="mt-3 text-body text-ink-muted lg:leading-[29px]">{v1.lesson.text}</p>
         </div>
