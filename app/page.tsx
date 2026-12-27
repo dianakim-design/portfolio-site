@@ -259,8 +259,8 @@ function V1() {
   return (
     <Section tone="mist" labelledBy="v1-title">
       <SectionHead id="v1-title" eyebrow={v1.eyebrow} headline={v1.headline} lead={v1.lead} leadWidth={800} />
-      {/* From md the caption gets its own row, so the card centers on the phone alone. */}
-      <div className="grid gap-gap md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:items-center md:gap-y-0 lg:gap-x-16">
+      {/* From md the caption gets its own row, so the card lines up with the phone's bottom edge. */}
+      <div className="grid gap-gap md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:items-end md:gap-y-0 lg:gap-x-16">
         <figure className="mx-auto w-full max-w-[340px] md:contents">
           <Shot file={v1.screen.file} alt={v1.screen.alt} sizes="340px" />
           <figcaption className="md:col-start-1 md:row-start-2">
